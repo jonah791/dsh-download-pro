@@ -61,6 +61,7 @@ export function apply(ctx: Context, config: Config): void {
   /* ── 1 · download_add：添加任务 ── */
   reg({
     name: 'download_add',
+    deferLoading: true,
     description: '添加下载任务到 aria2 引擎：magnet: 磁力链 / http(s):// 直链 / .torrent 种子链接。返回 gid 用于后续查询与控制。磁力链需 DHT 解析，解析+开始下载可能需 10-60 秒。',
     parameters: {
       url: { type: 'string', required: true, description: '下载地址：magnet:?xt=urn:btih:... 磁力链 或 http(s):// 直链或种子链接' },
